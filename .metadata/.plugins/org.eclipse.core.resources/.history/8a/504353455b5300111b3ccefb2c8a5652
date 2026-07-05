@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce"
+	xmlns:sftp="http://www.mulesoft.org/schema/mule/sftp"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/sftp http://www.mulesoft.org/schema/mule/sftp/current/mule-sftp.xsd 
+		http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd 
+    
+	http://www.mulesoft.org/schema/mule/core
+	http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+	
+	http://www.mulesoft.org/schema/mule/http
+	http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+	
+	http://www.mulesoft.org/schema/mule/ee/core
+	http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+	
+	http://www.mulesoft.org/schema/mule/sftp
+	http://www.mulesoft.org/schema/mule/sftp/current/mule-sftp.xsd
+http://www.mulesoft.org/schema/mule/salesforce http://www.mulesoft.org/schema/mule/salesforce/current/mule-salesforce.xsd">
+
+	<global-property
+		name="mule.env"
+		value="local"
+		doc:description="TO BE REMOVED" />
+
+	<global-property
+		name="mule.key"
+		value="mule123" 
+		doc:description="TO BE REMOVED"/>
+
+	<configuration-properties
+    	doc:name="common-configuration-properties"
+    	file="properties/common/common.yaml" 
+    	doc:description="Environment Specific Property File"/>
+
+	<configuration-properties
+    	doc:name="environment-specific-common-configuration"
+    	file="properties/config-${mule.env}.yaml" 
+    	doc:description="Environment Specific Property File"/>
+	
+	<http:request-config
+		name="db-sys-api-http-request-configuration"
+		doc:name="db-sys-api-http-request-configuration">
+		<http:request-connection
+			host="${db.host}"
+			port="${db.port}"
+			protocol="${db.protocol}" />
+	</http:request-config>
+
+	<sftp:config
+		name="sftp-configuration"
+		doc:name="SFTP Config"
+		doc:id="857dfed2-8169-462e-84e5-fdbb9a12ed72">
+		<sftp:connection
+			host="${sftp.host}"
+			port="${sftp.port}"
+			username="${sftp.username}"
+			password="${sftp.password}"
+			workingDir="/" />
+	</sftp:config>
+	<salesforce:sfdc-config name="salesforce-configuration" doc:name="Salesforce Config" doc:id="562b73be-3f4e-4462-95c8-93364f2b558f" >
+		<salesforce:oauth-user-pass-connection consumerKey="3MVG97L7PWbPq6UwpCtTo2lTZ1fWJpiJoAbfD8P2XuH_yLK7mzHVtIbYQcvjkTR6clZWvsNbToA01wPqLAq_W" consumerSecret="C00FB6FA7050F5EB2B1EE28C0081C9F1784E28784BED01C9D3E090B4AC75EABD" username="laxmi.rajput.526b4c653e6d@agentforce.com" password="#Mule@1234" securityToken="luqc0lia6ZwdvNrOMEPkZbFVk" />
+	</salesforce:sfdc-config>
+
+</mule>

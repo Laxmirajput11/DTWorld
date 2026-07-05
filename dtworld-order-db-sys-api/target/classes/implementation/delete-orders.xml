@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:db="http://www.mulesoft.org/schema/mule/db"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+	xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd 
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd 
+http://www.mulesoft.org/schema/mule/core 
+http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/db 
+http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
+http://www.mulesoft.org/schema/mule/ee/core 
+http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+
+
+<sub-flow name="delete-bulk-orders-sub-flow" doc:id="4072e277-26dd-4930-b34a-6f0d8c6e5a55">
+
+	<logger
+		level="INFO"
+		doc:name="Log DELETE Orders Request"
+
+		message='#[%dw 2.0
+output application/json
+---
+{
+	appName: app.name,
+	flowName: flow.name,
+	correlationId: vars.correlationId,
+	message: "DELETE orders request received.",
+	orderId: attributes.queryParams.orderId,
+	timestamp: now()
+}]'/>
+
+
+	<db:bulk-delete doc:name="Delete Orders From Database" doc:id="044f2143-557b-40fb-a078-aea5b5db5fe8" config-ref="orders-db-configuration">
+			<db:bulk-input-parameters ><![CDATA[#[[{
+	orderId: attributes.queryParams.orderId as String
+}]]]]></db:bulk-input-parameters>
+			<db:sql ><![CDATA[
+DELETE FROM ordersStaging
+WHERE orderId = :orderId]]></db:sql>
+		</db:bulk-delete>
+
+
+	<!-- [STUDIO:"isOrderDeleted?"]<choice doc:name="isOrderDeleted?">
+
+
+		<when expression="#[payload.affectedRows == 0&#93;">
+
+			<set-variable
+				variableName="httpStatus"
+				value="404"
+				doc:name="var: httpStatus 404"/>
+
+
+			<ee:transform doc:name="Preparing Order Not Found Response">
+
+				<ee:message>
+
+					<ee:set-payload><![CDATA[
+%dw 2.0
+output application/json
+&#45;&#45;-
+{
+	success: false,
+	message: "Order not found.",
+	correlationId: vars.correlationId,
+	timestamp: now()
+}
+&#93;&#93;></ee:set-payload>
+
+				</ee:message>
+
+			</ee:transform>
+
+		</when>
+
+
+		<otherwise>
+
+			<set-variable
+				variableName="httpStatus"
+				value="200"
+				doc:name="var: httpStatus 200"/>
+
+
+			<ee:transform doc:name="Preparing Delete Orders Response">
+
+				<ee:message>
+
+					<ee:set-payload><![CDATA[
+%dw 2.0
+output application/json
+&#45;&#45;-
+{
+	success: true,
+	message: "Order deleted successfully.",
+	correlationId: vars.correlationId,
+	timestamp: now()
+}
+&#93;&#93;></ee:set-payload>
+
+				</ee:message>
+
+			</ee:transform>
+
+		</otherwise>
+
+	</choice> [STUDIO] -->
+
+
+	<logger
+		level="INFO"
+		doc:name="Log DELETE Orders Response"
+
+		message='#[%dw 2.0
+output application/json
+---
+{
+	appName: app.name,
+	flowName: flow.name,
+	correlationId: vars.correlationId,
+	message: "DELETE orders response sent successfully.",
+	timestamp: now()
+}]'/>
+
+</sub-flow>
+
+</mule>

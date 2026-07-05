@@ -1,0 +1,13 @@
+db:
+  sys:
+    api:
+      dbSysApi:
+        host: "dtworld-order-db-sapi-birthh.rajrd4-2.usa-e1.cloudhub.io"
+        port: "443"
+        protocol: "HTTPS"
+
+sftp:
+  host: "us-east-1.sftpcloud.io"
+  port: "22"
+  username: "30c972f1f534459ab173991401abf842"
+  password: "5K1i56stPAjNlGcLMCvNrnESa45zwvFj"

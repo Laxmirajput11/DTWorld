@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/ANSISqlQuery",
+  "definitions": {"ANSISqlQuery": {
+    "additionalProperties": true,
+    "type": "object",
+    "properties": {"sql": {
+      "type": "string",
+      "example": "select * from Individual__dlm where Id__c='100470169'"
+    }}
+  }}
+}
